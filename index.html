@@ -4,6 +4,7 @@
 <!DOCTYPE html>
 <html>
 <head>
+    
   <title>Islamic Routine Tracker</title>
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -15,171 +16,389 @@
 
   <!-- Favicon for the browser tab -->
 <link rel="icon" href="https://raw.githubusercontent.com/noordeen2470-prog/ibadahlogs/41b862722d0dac15ffea135eea6d4683ecd56a87/Frame2.png" type="image/png">
-<link rel="apple-touch-icon"
+<link rel="apple-touch-icon" sizes="180x180"
 href="https://raw.githubusercontent.com/noordeen2470-prog/sss/797c8343311c2b4c7d636aced0934a2d2c05fbde/Icon.png">
 
   <meta property="og:url" content="https://noordeen2470-prog.github.io/islamictraker2/">
   <meta property="og:type" content="website">
 
-  <style>
-    body {
-      font-family: Arial;
-      margin: 0;
-      padding: 10px;
-      background: #ffffff;
-      color: #111;
-    }
 
-    h1 {
-      text-align: center;
-      color: #15803d;
-      position: sticky;
-      top: 0;
-      background: 
-        linear-gradient(rgba(255,255,255,0.9), rgba(255,255,255,0.9)),
-        url("https://images.unsplash.com/photo-1564769625905-50e93615e769?q=80&w=1200");
-      background-size: cover;
-      background-position: center;
-      z-index: 100;
-      padding: 10px;
-      margin: 0;
-      font-size: 18px;
-    }
+<style>
+body {
+  font-family: Arial;
+  margin: 0;
+  padding: 10px;
+  background: #ffffff;
+  color: #111;
+}
 
-    .progress-container {
-      margin: 10px 0;
-    }
-    .progress-bg {
-      background:#e5e7eb;
-      border-radius:10px;
-      overflow:hidden;
-      height:14px;
-    }
-    .progress-fill {
-      height:100%;
-      width:0%;
-      background:#16a34a;
-      transition: width 0.5s ease-in-out;
-    }
-    .progress-text {
-      text-align:center;
-      font-size:13px;
-      margin-top:5px;
-      color:#065f46;
-    }
 
-    .date-bar {
-      text-align: center;
-      margin: 10px 0;
-    }
+h1 {
+  text-align: center;
+  color: #15803d;
+  position: sticky;
+  top: 0;
 
-    input, button {
-      padding: 6px;
-      margin: 5px;
-      font-size: 14px;
-    }
+  /* ✅ IMAGE + FADE EFFECT */
+  background: 
+    linear-gradient(rgba(255,255,255,0.9), rgba(255,255,255,0.9)),
+    url("https://images.unsplash.com/photo-1564769625905-50e93615e769?q=80&w=1200");
 
-    button {
-      background: #16a34a;
-      color: white;
-      border: none;
-      border-radius: 5px;
-    }
+  background-size: cover;
+  background-position: center;
 
-    .table-container {
-      width: 100%;
-      height: 75vh;
-      overflow: auto;
-      border: 1px solid #ccc;
-      -webkit-overflow-scrolling: touch;
-      background: linear-gradient(rgba(255,255,255,0.98), rgba(255,255,255,0.90)),
-        url("https://raw.githubusercontent.com/noordeen2470-prog/islamtracker/003de2be0154af1efeb7f6cd39329ad1f168f0a9/preview.png");
-      background-size: cover;
-      background-repeat: no-repeat;
-      background-position: top center;
-      border-radius: 10px;
-    }
+  z-index: 100;
+  padding: 10px;
+  margin: 0;
+  font-size: 18px;
+}
 
-    table {
-      border-collapse: collapse;
-      width: max-content;
-      min-width: 100%;
-      background: transparent;
-    }
+/* ✅ PROGRESS BAR STYLE */
+.progress-container {
+  margin: 10px 0;
+}
+.progress-bg {
+  background:#e5e7eb;
+  border-radius:10px;
+  overflow:hidden;
+  height:14px;
+}
+.progress-fill {
+  height:100%;
+  width:0%;
+  background:#16a34a;
+  transition: width 0.5s ease-in-out;
+}
+.progress-text {
+  text-align:center;
+  font-size:13px;
+  margin-top:5px;
+  color:#065f46;
+}
 
-    th, td {
-      border: 1px solid #ccc;
-      padding: 8px;
-      font-size: 12px;
-      text-align: center;
-    }
+.date-bar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin:10px 0;
+  flex-wrap:wrap;
+}
 
-    th {
-      background: #dcfce7;
-      color: #065f46;
-      position: sticky;
-      top: 0;
-      z-index: 2;
-    }
+.center-controls{
+  display:flex;
+  gap:8px;
+  align-items:center;
+  flex-wrap:wrap;
+  justify-content:center;
+  flex:1;
+}
 
-    td:first-child, th:first-child {
-      position: sticky;
-      left: 0;
-      background: #f9fafb;
-      z-index: 3;
-      text-align: left;
-      font-weight: bold;
-      white-space: normal;
-      word-break: break-word;
-      line-height: 1.5;
-      min-width: 320px;
-      max-width: 420px;
-    }
+.logout-btn{
+  position:static;
+  background:#dc2626;
+  color:white;
+  border:none;
+  padding:8px 14px;
+  border-radius:8px;
+  cursor:pointer;
+  flex-shrink:0;
+}
 
-    th:first-child {
-      z-index: 4;
-      background: #dcfce7;
-    }
+input, button {
+  padding: 6px;
+  margin: 5px;
+  font-size: 14px;
+}
 
-    input[type="checkbox"] {
-      transform: scale(1.3);
-      accent-color: #16a34a;
-      cursor: pointer;
-    }
+button {
+  background: #16a34a;
+  color: white;
+  border: none;
+  border-radius: 5px;
+}
 
-    .footer {
-      margin-top: 15px;
-      text-align: center;
-      font-size: 13px;
-      color: #065f46;
-      font-style: italic;
-    }
+.table-container {
+  width: 100%;
+  height: 75vh;
+  overflow: auto;
+  border: 1px solid #ccc;
+  -webkit-overflow-scrolling: touch;
 
-    .disabled-day {
-      background: #f3f4f6 !important;
-      opacity: 0.5;
-    }
+  /* 🕌 FULL IMAGE + LIGHT MERGE */
+  background:
+    linear-gradient(rgba(255,255,255,0.98), rgba(255,255,255,0.90)),
+    url("https://raw.githubusercontent.com/noordeen2470-prog/islamtracker/003de2be0154af1efeb7f6cd39329ad1f168f0a9/preview.png");
 
-    .friday-special {
-      background: #dcfce7 !important;
-      font-weight: bold;
-    }
+  background-size: cover;
 
-    @media (max-width: 768px) {
-      h1 { font-size: 15px; }
-      th, td {
-        font-size: 11px;
-        padding: 6px;
-      }
-      td:first-child, th:first-child {
-        min-width: 220px;
-        max-width: 240px;
-      }
-    }
-  </style>
+  /* 👇 IMPORTANT FOR FULL HEIGHT FEEL */
+  background-repeat: no-repeat;
+  background-position: top center;
+
+  border-radius: 10px;
+}
+table {
+  border-collapse: collapse;
+  width: max-content;
+  min-width: 100%;
+  background: transparent;
+}
+
+th, td {
+  border: 1px solid #ccc;
+  padding: 8px;
+  font-size: 12px;
+  text-align: center;
+}
+
+th {
+  background: #dcfce7;
+  color: #065f46;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+td:first-child, th:first-child {
+  position: sticky;
+  left: 0;
+  background: #f9fafb;
+  z-index: 3;
+  text-align: left;
+  font-weight: bold;
+
+  white-space: normal;
+  word-break: break-word;
+  line-height: 1.5;
+
+  min-width: 320px;
+  max-width: 420px;
+}
+
+th:first-child {
+  z-index: 4;
+  background: #dcfce7;
+}
+
+input[type="checkbox"] {
+  transform: scale(1.3);
+  accent-color: #16a34a;
+  cursor: pointer;
+}
+
+.footer {
+  margin-top: 15px;
+  text-align: center;
+  font-size: 13px;
+  color: #065f46;
+  font-style: italic;
+}
+
+.google-btn{
+  display:flex;
+  align-items:center;
+  gap:10px;
+
+  background:white;
+  color:#333;
+
+  border:1px solid #ddd;
+  border-radius:10px;
+
+  padding:10px 16px;
+
+  font-weight:bold;
+  cursor:pointer;
+
+  box-shadow:0 2px 8px rgba(0,0,0,0.08);
+
+  transition:0.3s;
+}
+
+.google-btn:hover{
+  transform:translateY(-2px);
+  box-shadow:0 4px 12px rgba(0,0,0,0.15);
+}
+
+.login-overlay{
+  position:fixed;
+  inset:0;
+
+  /* ✨ LIGHT DSLR-STYLE BLUR */
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  /* ❌ REMOVE strong white */
+  background: rgba(255,255,255,0.08);
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  z-index:9999;
+}
+
+.login-box{
+  background: rgba(255,255,255,0.92);
+  padding:35px;
+  border-radius:25px;
+  text-align:center;
+  width:340px;
+
+  box-shadow:0 20px 60px rgba(0,0,0,0.15);
+}
+
+.login-box img{
+  width:60px;
+  margin-bottom:15px;
+}
+
+.login-box h2{
+  color:#15803d;
+  margin-bottom:10px;
+}
+
+.login-box p{
+  color:#555;
+  margin-bottom:20px;
+}
+
+.overlay-google-btn{
+  width:100%;
+  background:#16a34a;
+  padding:14px;
+  border:none;
+  border-radius:12px;
+  color:white;
+  font-size:15px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.overlay-google-btn:disabled{
+  opacity:0.7;
+  cursor:not-allowed;
+}
+
+.google-btn img{
+  width:20px;
+  height:20px;
+}
+
+.disabled-day {
+  background: #f3f4f6 !important;
+  opacity: 0.5;
+}
+
+.friday-special {
+  background: #dcfce7 !important;
+  font-weight: bold;
+}
+
+@media (max-width: 768px) {
+  h1 { font-size: 15px; }
+
+  th, td {
+    font-size: 11px;
+    padding: 6px;
+  }
+
+  td:first-child, th:first-child {
+    min-width: 220px;
+    max-width: 240px;
+  }
+}
+
+@media (max-width: 600px){
+  .date-bar{
+    flex-direction:column;
+    align-items:stretch;
+    gap:10px;
+  }
+
+  .center-controls{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    align-items:center;
+    gap:8px;
+    width:100%;
+  }
+
+  .center-controls input[type="date"]{
+    width:135px;
+    min-width:135px;
+    max-width:135px;
+    padding:10px 12px;
+    margin:0;
+    border:none;
+    border-radius:999px;
+    background:#e5e7eb;
+    text-align:center;
+    font-size:14px;
+    box-sizing:border-box;
+  }
+
+  .center-controls button{
+    margin:0;
+  }
+
+  .center-controls button:nth-of-type(1){
+    padding:10px 18px;
+    border-radius:10px;
+    font-size:14px;
+  }
+
+  .center-controls button:nth-of-type(2){
+  grid-column:5;
+  justify-self:end;
+  padding:10px 16px;
+  border-radius:10px;
+  background:#f1f5f9 !important;
+  color:#065f46 !important;
+  width:auto;
+}
+
+  .logout-btn{
+    width:100%;
+    margin:0;
+    padding:10px 16px;
+    border-radius:10px;
+  }
+}
+
+</style>
 </head>
 
 <body>
+  
+  <div id="loadingScreen" style="
+  position:fixed;
+  inset:0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:white;
+  z-index:9999;
+  font-size:18px;
+  color:#15803d;
+">
+  📊 Loading Islamic Routine Tracker...
+</div>
+
+<div id="loginOverlay" class="login-overlay" style="display:none;">
+  <div class="login-box">
+    <img src="https://cdn-icons-png.flaticon.com/512/2991/2991148.png">
+    <h2>Welcome Back</h2>
+    <p>Login to continue your Islamic journey</p>
+
+   <button id="googleLoginBtn" onclick="loginUser()" class="overlay-google-btn">
+  Continue with Google
+</button>
+  </div>
+</div>
+<div id="mainApp" style="display:none;">
 
 <h1>
 📊 Islamic Routine Tracker<br>
@@ -206,22 +425,263 @@ href="https://raw.githubusercontent.com/noordeen2470-prog/sss/797c8343311c2b4c7d
 </div>
 
 <div class="date-bar">
-  From: <input type="date" id="startDate">
-  To: <input type="date" id="endDate">
-  <button onclick="generateTable()">Apply</button>
-<button onclick="toggleEditor()" style="background:#f1f5f9;color:#065f46;">Edit Routine</button>
+
+  <!-- CENTER PART -->
+  <div class="center-controls">
+    From: <input type="date" id="startDate">
+    To: <input type="date" id="endDate">
+    <button onclick="saveDateRange()">Apply</button>
+
+    <button onclick="toggleEditor()" style="background:#f1f5f9;color:#065f46;">
+      Edit Routine
+    </button>
+  </div>
+
+  <!-- RIGHT LOGOUT -->
+  <button onclick="logoutUser()" class="logout-btn">Logout</button>
+
 </div>
+
+
 
 <div class="table-container">
   <table id="trackerTable"></table>
 </div>
 
 <div class="footer">
-“The most beloved deeds to Allah are those that are consistent, even if small.”</div>
+“The most beloved deeds to Allah are those that are consistent, even if small.”
+</div>
+
+
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.12.0/firebase-app.js";
+import {
+  getAuth,
+  GoogleAuthProvider,
+  signInWithPopup,
+  onAuthStateChanged,
+  signOut
+} from "https://www.gstatic.com/firebasejs/12.12.0/firebase-auth.js";
+
+import {
+  getFirestore,
+  doc,
+  getDoc,
+  setDoc,
+  onSnapshot
+} from "https://www.gstatic.com/firebasejs/12.12.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCNTpriuK_d-yO83Q9LsWQIlUnZQ5t8gyA",
+  authDomain: "islamic-routine-tracker.firebaseapp.com",
+  projectId: "islamic-routine-tracker",
+  storageBucket: "islamic-routine-tracker.firebasestorage.app",
+  messagingSenderId: "200163329134",
+  appId: "1:200163329134:web:6602420d0412df557d927f",
+  measurementId: "G-17XG9CPFP2"
+};
+
+const app = initializeApp(firebaseConfig);
+// getAnalytics(app);
+
+const auth = getAuth(app);
+const provider = new GoogleAuthProvider();
+provider.setCustomParameters({
+  prompt: "select_account"
+});
+const db = getFirestore(app);
+
+window.currentUser = null;
+window.cloudChecks = {};
+window.unsubscribeTracker = null;
+
+function resetLoginButton() {
+  const btn = document.getElementById("googleLoginBtn");
+  if (!btn) return;
+
+  btn.disabled = false;
+  btn.innerText = "Continue with Google";
+  btn.style.opacity = "1";
+  btn.style.cursor = "pointer";
+}
+
+function getTrackerRef(uid) {
+  return doc(db, "users", uid, "tracker", "main");
+}
+
+window.loginUser = function () {
+  const btn = document.getElementById("googleLoginBtn");
+
+  btn.disabled = true;
+  btn.innerText = "Signing in...";
+  btn.style.opacity = "0.7";
+  btn.style.cursor = "not-allowed";
+
+  signInWithPopup(auth, provider).catch(error => {
+    resetLoginButton();
+    alert(error.message);
+  });
+};
+
+window.logoutUser = function () {
+  resetLoginButton();
+
+  signOut(auth).catch(error => {
+    alert(error.message);
+  });
+};
+
+async function createUserDocIfMissing(uid) {
+  const ref = getTrackerRef(uid);
+  const snap = await getDoc(ref);
+
+  if (!snap.exists()) {
+    await setDoc(ref, {
+      routineTitle: window.routineTitle || "Routine (WHEN + WHAT)",
+      habits: window.habits || [],
+      checks: {},
+      startDate: localStorage.getItem("startDate") || "2026-04-09",
+      endDate: localStorage.getItem("endDate") || "2026-05-09"
+    });
+  }
+}
+
+function startTrackerSync(uid) {
+  const ref = getTrackerRef(uid);
+
+  if (window.unsubscribeTracker) {
+    window.unsubscribeTracker();
+  }
+
+  window.unsubscribeTracker = onSnapshot(ref, (snap) => {
+    if (!snap.exists()) return;
+
+    const data = snap.data();
+
+    window.cloudChecks = data.checks || {};
+    window.habits = Array.isArray(data.habits) && data.habits.length
+      ? data.habits
+      : window.habits;
+
+    window.routineTitle = data.routineTitle || "Routine (WHEN + WHAT)";
+
+    const cloudStartDate = data.startDate || "2026-04-09";
+    const cloudEndDate = data.endDate || "2026-05-09";
+
+    document.getElementById("startDate").value = cloudStartDate;
+    document.getElementById("endDate").value = cloudEndDate;
+
+    localStorage.setItem("startDate", cloudStartDate);
+    localStorage.setItem("endDate", cloudEndDate);
+
+    generateTable();
+  });
+}
+
+window.saveDateRange = async function () {
+  if (!window.currentUser) return;
+
+  const startDate = document.getElementById("startDate").value;
+  const endDate = document.getElementById("endDate").value;
+
+  try {
+    await setDoc(
+      getTrackerRef(window.currentUser.uid),
+      {
+        startDate,
+        endDate
+      },
+      { merge: true }
+    );
+  } catch (error) {
+    alert("Could not save date range");
+    console.error(error);
+  }
+};
+
+window.saveCheck = async function (dateKey, habitIndex, value) {
+  if (!window.currentUser) return;
+
+  const key = dateKey + "_" + habitIndex;
+
+  try {
+    await setDoc(
+      doc(db, "users", window.currentUser.uid, "tracker", "main"),
+      {
+        checks: {
+          [key]: value
+        }
+      },
+      { merge: true }
+    );
+  } catch (error) {
+    alert("Could not save checkbox");
+    console.error(error);
+  }
+};
+
+window.saveEditedHabits = async function () {
+  const text = document.getElementById("habitEditor").value;
+  const newTitle = document.getElementById("titleEditor").value;
+
+  window.habits = text.split("\n").filter(h => h.trim() !== "");
+  window.routineTitle = newTitle || "Routine (WHEN + WHAT)";
+
+  if (window.currentUser) {
+    try {
+      await setDoc(
+        getTrackerRef(window.currentUser.uid),
+        {
+          habits: window.habits,
+          routineTitle: window.routineTitle
+        },
+        { merge: true }
+      );
+    } catch (error) {
+      alert("Could not save routine");
+      console.error(error);
+      return;
+    }
+  }
+
+  generateTable();
+  document.getElementById("editorPanel").style.display = "none";
+};
+
+onAuthStateChanged(auth, async (user) => {
+  if (user) {
+    window.currentUser = user;
+
+    document.getElementById("loginOverlay").style.display = "none";
+    document.getElementById("mainApp").style.display = "block";
+
+    setDefaultDates();
+
+    await createUserDocIfMissing(user.uid);
+    startTrackerSync(user.uid);
+
+    // hide loading after sync starts
+    document.getElementById("loadingScreen").style.display = "none";
+
+  } else {
+    window.currentUser = null;
+    window.cloudChecks = {};
+
+    if (window.unsubscribeTracker) {
+      window.unsubscribeTracker();
+      window.unsubscribeTracker = null;
+    }
+
+    document.getElementById("loadingScreen").style.display = "none";
+    document.getElementById("loginOverlay").style.display = "flex";
+    document.getElementById("mainApp").style.display = "none";
+  }
+});
+</script>
 
 <script>
-
-let habits = JSON.parse(localStorage.getItem("habits")) || [ 
+window.habits = JSON.parse(localStorage.getItem("habits")) || [
 
 "Wake up: Alhamdulillahilladhi ahyana ba’da ma amatana wa ilayhin nushur",
 "Fajr (2 Sunnah + 2 Fard)",
@@ -279,42 +739,18 @@ let habits = JSON.parse(localStorage.getItem("habits")) || [
 
 "Sleep on right side",
 "Pray Istikhara (2 rak'ah) for guidance (compulsory daily)",
-"Friday: Surah Al-Kahf (reminder)",
+"Friday: Surah Al-Kahf (reminder)"
 ];
 
-
-function saveCheck(dateKey, habitIndex, value) {
-  const key = dateKey + "_" + habitIndex;
-
-  localStorage.setItem(key, value);
-
-  // 🔥 force save for mobile
-  document.cookie = key + "=" + value + ";path=/;max-age=31536000";
-
-  localStorage.setItem("lastSaved", Date.now());
-}
+window.routineTitle = localStorage.getItem("routineTitle") || "Routine (WHEN + WHAT)";
 
 function loadCheck(dateKey, habitIndex) {
   const key = dateKey + "_" + habitIndex;
-
-  let value = localStorage.getItem(key);
-
-  // 🔥 fallback from cookies (mobile fix)
-  if (value === null) {
-    const cookies = document.cookie.split("; ");
-    for (let c of cookies) {
-      const [k, v] = c.split("=");
-      if (k === key) value = v;
-    }
-  }
-
-  return value === "true";
+  return window.cloudChecks && window.cloudChecks[key] === true;
 }
 
-/* ✅ PROGRESS FUNCTION */
 function updateProgress() {
   const checkboxes = document.querySelectorAll("input[type='checkbox']");
-
   let total = 0;
   let checked = 0;
 
@@ -326,13 +762,11 @@ function updateProgress() {
   });
 
   const percent = total ? Math.round((checked / total) * 100) : 0;
-
   document.getElementById("progressFill").style.width = percent + "%";
   document.getElementById("progressText").innerText = percent + "% Completed";
 }
-let routineTitle = localStorage.getItem("routineTitle") || "Routine (WHEN + WHAT)";
-function generateTable() {
 
+function generateTable() {
   const table = document.getElementById("trackerTable");
   table.innerHTML = "";
 
@@ -341,6 +775,11 @@ function generateTable() {
 
   const start = new Date(startInput);
   const end = new Date(endInput);
+
+  if (!startInput || !endInput || start > end) {
+    table.innerHTML = "<tr><th>Please select valid dates</th></tr>";
+    return;
+  }
 
   localStorage.setItem("startDate", startInput);
   localStorage.setItem("endDate", endInput);
@@ -353,59 +792,55 @@ function generateTable() {
     temp.setDate(temp.getDate() + 1);
   }
 
-  const options = { day: '2-digit', month: 'short', year: 'numeric' };
+  const options = { day: "2-digit", month: "short", year: "numeric" };
   document.getElementById("dateRange").innerText =
-    start.toLocaleDateString('en-GB', options) + " – " +
-    end.toLocaleDateString('en-GB', options);
+    start.toLocaleDateString("en-GB", options) + " – " +
+    end.toLocaleDateString("en-GB", options);
 
-  let header = "<tr><th>" + routineTitle + "</th>";
+  let header = "<tr><th>" + window.routineTitle + "</th>";
 
   days.forEach(d => {
-  if (d.getDate() === 1) {
-    header += "<th>" + d.getDate() + " " + d.toLocaleString('default', { month: 'short' }) + "</th>";
-  } else {
-    header += "<th>" + d.getDate() + "</th>";
-  }
-});
+    if (d.getDate() === 1) {
+      header += "<th>" + d.getDate() + " " + d.toLocaleString("default", { month: "short" }) + "</th>";
+    } else {
+      header += "<th>" + d.getDate() + "</th>";
+    }
+  });
 
   header += "</tr>";
   table.innerHTML += header;
 
-  habits.forEach((habit, habitIndex) => {
-    
+  window.habits.forEach((habit, habitIndex) => {
     let text = habit.toLowerCase();
-let isJummah = text.includes("jumu");
-let isKahf = text.includes("kahf");
-let isDhuhrMain = text.includes("dhuhr (") && !text.includes("after");
+    let isJummah = text.includes("jumu");
+    let isKahf = text.includes("kahf");
+    let isDhuhrMain = text.includes("dhuhr (") && !text.includes("after");
+
     let row = "<tr><td>" + habit + "</td>";
 
     days.forEach((d) => {
       const isFriday = d.getDay() === 5;
 
-let dateKey = d.getFullYear() + "-" +
-  String(d.getMonth() + 1).padStart(2, '0') + "-" +
-  String(d.getDate()).padStart(2, '0');
+      let dateKey = d.getFullYear() + "-" +
+        String(d.getMonth() + 1).padStart(2, "0") + "-" +
+        String(d.getDate()).padStart(2, "0");
 
-let checked = loadCheck(dateKey, habitIndex) ? "checked" : "";
+      let checked = loadCheck(dateKey, habitIndex) ? "checked" : "";
 
-// ❌ disable other days
-if (
-  (!isFriday && (isJummah || isKahf)) ||   // jummah & kahf only Friday
- (isFriday && isDhuhrMain)                   // ❌ Dhuhr disabled on Friday
-) {
-  row += `<td class="disabled-day">
-    <input type='checkbox' disabled>
-  </td>`;
-  return;
-}
+      if (
+        (!isFriday && (isJummah || isKahf)) ||
+        (isFriday && isDhuhrMain)
+      ) {
+        row += `<td class="disabled-day"><input type="checkbox" disabled></td>`;
+        return;
+      }
 
-// ✅ Friday highlight
-let highlight = (isFriday && (isJummah || isKahf)) ? "friday-special" : "";
+      let highlight = (isFriday && (isJummah || isKahf)) ? "friday-special" : "";
 
-row += `<td class="${highlight}">
-  <input type='checkbox' ${checked}
-  onchange="saveCheck('${dateKey}', ${habitIndex}, this.checked); updateProgress();">
-</td>`;
+      row += `<td class="${highlight}">
+        <input type="checkbox" ${checked}
+        onchange="saveCheck('${dateKey}', ${habitIndex}, this.checked); updateProgress();">
+      </td>`;
     });
 
     row += "</tr>";
@@ -416,55 +851,29 @@ row += `<td class="${highlight}">
 }
 
 window.onload = function() {
+  setDefaultDates();
+};
 
-  let savedStart = localStorage.getItem("startDate") || "2026-04-09";
-  let savedEnd = localStorage.getItem("endDate") || "2026-05-09";
+function setDefaultDates() {
+  const savedStart = localStorage.getItem("startDate") || "2026-04-09";
+  const savedEnd = localStorage.getItem("endDate") || "2026-05-09";
 
   document.getElementById("startDate").value = savedStart;
   document.getElementById("endDate").value = savedEnd;
-
-  generateTable();
-};
+}
 
 function toggleEditor() {
   const panel = document.getElementById("editorPanel");
 
   if (panel.style.display === "none") {
     panel.style.display = "block";
-
-    // load habits
-    document.getElementById("habitEditor").value = habits.join("\n");
-
-    // load title
-    document.getElementById("titleEditor").value = routineTitle;
-
+    document.getElementById("habitEditor").value = window.habits.join("\n");
+    document.getElementById("titleEditor").value = window.routineTitle;
   } else {
     panel.style.display = "none";
   }
 }
-
-function saveEditedHabits() {
-  const text = document.getElementById("habitEditor").value;
-  const newTitle = document.getElementById("titleEditor").value;
-
-  // update habits
-  habits = text.split("\n").filter(h => h.trim() !== "");
-
-  // update title
-  routineTitle = newTitle || "Routine (WHEN + WHAT)";
-
-  // save both
-  localStorage.setItem("habits", JSON.stringify(habits));
-  localStorage.setItem("routineTitle", routineTitle); 
-
-  // refresh table
-  generateTable();
-
-  // close editor
-  document.getElementById("editorPanel").style.display = "none";
-}
-
 </script>
-
+</div>
 </body>
 </html>
